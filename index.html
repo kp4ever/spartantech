@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpartanTech Robotics | FTC Team #31843 | Katy, TX</title>
+  <meta name="description" content="Official website of SpartanTech Robotics, FIRST Tech Challenge (FTC) Team #31843 based in Katy, Texas under Spartanics 501(c)(3). Meet our robot, team members, sponsors, and BIOBUZZ season updates." />
+  <meta name="keywords" content="SpartanTech, SpartanTech 31843, FTC 31843, SpartanTech Robotics, Katy TX robotics, Spartanics 31843, Mary Jackson League FTC, BIOBUZZ" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="SpartanTech Robotics | FTC Team #31843" />
+  <meta property="og:description" content="Student-led FIRST Tech Challenge robotics team #31843 based in Katy, Texas under Spartanics 501(c)(3)." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-slate-900 antialiased flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="relative z-30 w-full bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <!-- Brand Logo + Wordmark -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group w-fit cursor-pointer">
+          <svg viewBox="0 0 200 200" class="w-12 h-12 select-none shrink-0 transition-transform duration-200 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg" aria-label="Spartan Tech 31843 Official Emblem">
+            <defs>
+              <path id="topArcPathHeader" d="M 24,104 A 76,76 0 1,1 176,104" />
+              <path id="bottomArcPathHeader" d="M 32,134 A 78,78 0 0,0 168,134" />
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="#1653A1" />
+            <text fill="#F5F3EE" font-size="23" font-weight="900" font-family="Arial, Helvetica, sans-serif" letter-spacing="2">
+              <textPath href="#topArcPathHeader" startOffset="50%" text-anchor="middle">SPARTAN TECH</textPath>
+            </text>
+            <text fill="#F5F3EE" font-size="24" font-weight="900" font-family="Arial, Helvetica, sans-serif" letter-spacing="3">
+              <textPath href="#bottomArcPathHeader" startOffset="50%" text-anchor="middle">31843</textPath>
+            </text>
+            <circle cx="100" cy="100" r="54" fill="#1653A1" stroke="#1D2024" stroke-width="6" />
+            <path d="M 69,86 C 67,60 95,48 123,61 L 115,70 C 94,60 79,69 80,86 Z" fill="#F5F3EE" stroke="#1D2024" stroke-width="3.5" stroke-linejoin="round" />
+            <g stroke="#1D2024" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="81,91 67,91" />
+              <circle cx="63" cy="91" r="3.5" fill="#1653A1" />
+              <polyline points="82,100 71,100 65,106" />
+              <circle cx="62" cy="108" r="3.5" fill="#1653A1" />
+            </g>
+            <path d="M 86,90 C 86,74 105,70 116,78 L 122,74 L 127,100 L 121,123 L 106,113 L 106,100 L 98,99 L 92,110 L 83,105 C 85,99 86,94 86,90 Z" fill="#F5F3EE" />
+            <polygon points="109,90 124,93 123,97 108,94" fill="#1653A1" />
+            <path d="M 66,119 C 82,109 98,114 112,128 C 96,122 81,119 66,119 Z" fill="#1D2024" />
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-2xl tracking-tight text-slate-900">
+                Spartan<span class="text-[#1653A1]">Tech</span>
+              </span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1653A1] border border-blue-200">
+                FTC #31843
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Katy, TX • Spartanics 501(c)(3)</p>
+          </div>
+        </button>
+
+        <!-- Clickable Top Page Tabs -->
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-[#1653A1] text-white shadow-sm">Home</button>
+          <button type="button" data-nav="robot" onclick="navigateTo('robot')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200">Meet Our Robot</button>
+          <button type="button" data-nav="seasons" onclick="navigateTo('seasons')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200">Seasons &amp; Stats</button>
+          <button type="button" data-nav="team" onclick="navigateTo('team')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200">Our Team</button>
+          <button type="button" data-nav="sponsors" onclick="navigateTo('sponsors')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200">Sponsors</button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200">Contact</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-grow w-full">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="max-w-3xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1653A1] text-xs sm:text-sm font-bold">
+              <span>Katy, Texas • Mary Jackson League • Spartanics 501(c)(3)</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+              SpartanTech Robotics
+              <span class="block text-[#1653A1] mt-1">FTC Team #31843</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+              We are a student-led FIRST® Tech Challenge robotics team based in Katy, Texas under the
+              <a href="https://www.spartanics.org/teams/31843" target="_blank" rel="noopener noreferrer" class="text-[#1653A1] font-bold hover:underline">Spartanics</a>
+              nonprofit organization. Competing in the Houston Mary Jackson League, we design, build, and program custom robots while collaborating with fellow FTC teams.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="navigateTo('team')" class="px-6 py-3 rounded-lg bg-[#1653A1] hover:bg-[#114282] text-white font-bold text-sm sm:text-base flex items-center gap-2 shadow-sm transition-colors cursor-pointer">
+                <span>Meet Our Team</span>
+              </button>
+              <button type="button" onclick="navigateTo('robot')" class="px-6 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-sm sm:text-base flex items-center gap-2 transition-colors cursor-pointer">
+                <span>Meet Our Robot</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Directories -->
+      <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Official Team Profiles &amp; Live Competition Records</h2>
+              <p class="text-sm text-slate-600">Follow our match results, rankings, and league events on FIRST and FTCScout.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="https://www.spartanics.org/teams/31843" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#1653A1] hover:bg-[#114282] text-white text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+                <span>Spartanics #31843 ↗</span>
+              </a>
+              <a href="https://ftcscout.org/teams/31843" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+                <span>FTCScout #31843 ↗</span>
+              </a>
+              <a href="https://ftc-events.firstinspires.org/team/31843" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 text-sm font-bold inline-flex items-center gap-1.5 transition-colors">
+                <span>FIRST FTC Events ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Pillars -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="max-w-3xl mb-10">
+          <h2 class="text-3xl font-bold text-slate-900">About SpartanTech</h2>
+          <p class="text-slate-600 mt-2 text-base leading-relaxed">
+            Our 7 student members attend Seven Lakes High School and Seven Lakes Junior High School in Katy, Texas. Together, we build for the BIOBUZZ™ season and serve our local community.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">BIOBUZZ™ Robot — In Progress</h3>
+              <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Our 2026–2027 robot is currently in progress as we prototype mechanisms for Pollen &amp; Nectar scoring, Hive balance, and Flower ownership.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('robot')" class="mt-6 text-sm font-bold text-[#1653A1] hover:underline inline-flex items-center gap-1 w-fit cursor-pointer">
+              <span>See BIOBUZZ Season Details →</span>
+            </button>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">FTC Seasons &amp; Stats</h3>
+              <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Competing in the Texas–Houston Mary Jackson League across the DECODE™ and BIOBUZZ™ FIRST® Tech Challenge seasons.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('seasons')" class="mt-6 text-sm font-bold text-[#1653A1] hover:underline inline-flex items-center gap-1 w-fit cursor-pointer">
+              <span>View Seasons &amp; Stats →</span>
+            </button>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Student Leadership</h3>
+              <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+                Our 7 student members learn teamwork, gracious professionalism, CAD, programming, and mechanical engineering together.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('team')" class="mt-6 text-sm font-bold text-[#1653A1] hover:underline inline-flex items-center gap-1 w-fit cursor-pointer">
+              <span>Meet Our 7 Members →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: MEET OUR ROBOT ==================== -->
+    <section id="page-robot" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="pb-8 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+            Build Status: In Progress
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold mt-3 text-slate-900">
+            Meet Our Robot — In Progress
+          </h1>
+          <p class="text-slate-600 mt-2 max-w-2xl text-base">
+            Our 2026–2027 robot is currently in active design and prototyping for the FIRST® Tech Challenge <strong>BIOBUZZ™</strong> season.
+          </p>
+        </div>
+
+        <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex justify-center">
+            <svg viewBox="0 0 360 230" class="w-full max-w-sm h-auto rounded-xl border-2 border-slate-900 shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="FIRST Tech Challenge BIOBUZZ presented by RTX">
+              <rect x="2" y="2" width="356" height="226" rx="12" fill="#E6E49F" stroke="#0F172A" stroke-width="4" />
+              <rect x="2" y="2" width="128" height="92" rx="10" fill="#E9E697" stroke="#0F172A" stroke-width="3" />
+              <g stroke="#0F172A" stroke-width="2.5">
+                <polygon points="66,14 78,21 78,35 66,42 54,35 54,21" fill="#FACC15" />
+                <polygon points="44,27 56,34 56,48 44,55 32,48 32,34" fill="#FEF9C3" />
+                <polygon points="88,27 100,34 100,48 88,55 76,48 76,34" fill="#CA8A04" />
+                <polygon points="66,40 78,47 78,61 66,68 54,61 54,47" fill="#FDE047" />
+                <polygon points="44,53 56,60 56,74 44,81 32,74 32,60" fill="#FACC15" />
+                <polygon points="88,53 100,60 100,74 88,81 76,74 76,60" fill="#A16207" />
+                <polygon points="66,66 78,73 78,87 66,94 54,87 54,73" fill="#FEF9C3" />
+              </g>
+              <rect x="130" y="2" width="228" height="92" rx="10" fill="#E7D8B6" stroke="#0F172A" stroke-width="3" />
+              <text x="245" y="38" fill="#0F172A" font-size="14" font-weight="bold" font-style="italic" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">FIRST®</text>
+              <text x="245" y="55" fill="#0F172A" font-size="15" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">TECH</text>
+              <text x="245" y="72" fill="#0F172A" font-size="15" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">CHALLENGE</text>
+              <rect x="2" y="94" width="356" height="84" fill="#E6E49F" stroke="#0F172A" stroke-width="3" />
+              <text x="180" y="153" fill="#0F172A" font-size="50" font-weight="900" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" letter-spacing="1">BIOBUZZ</text>
+              <text x="336" y="153" fill="#0F172A" font-size="9" font-weight="bold" font-family="Arial, Helvetica, sans-serif">TM</text>
+              <rect x="2" y="178" width="356" height="50" rx="8" fill="#E6E49F" stroke="#0F172A" stroke-width="3" />
+              <text x="180" y="208" fill="#0F172A" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">PRESENTED BY RTX</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1653A1] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+              2026–2027 FIRST® Tech Challenge Season
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">About the BIOBUZZ™ Season</h2>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              In <strong>BIOBUZZ™ presented by RTX</strong>, two competing alliances work alongside nature to pollinate flowers, collect nectar, and balance the hive on a shared field:
+            </p>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc pl-5">
+              <li><strong>Pollen &amp; Nectar Scoring:</strong> Robots gather and deliver Pollen and Nectar game elements into Gardens and scoring zones throughout Autonomous and TeleOp.</li>
+              <li><strong>Tipping the Hive &amp; Flower Ownership:</strong> Alliances compete to tip the central Hive in their favor and claim ownership of Flowers during Endgame.</li>
+              <li><strong>Loading Zone Parking &amp; Ranking Points:</strong> Teams earn additional points by returning to Loading Zones and completing alliance Ranking Point thresholds.</li>
+            </ul>
+            <div class="pt-2">
+              <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">
+                <span>SpartanTech #31843 Robot Update: CAD &amp; hardware prototyping in progress!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SEASONS & STATS ==================== -->
+    <section id="page-seasons" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="pb-8 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1653A1] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+            Texas – Houston Mary Jackson League
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold mt-3 text-slate-900">Seasons &amp; Competition Stats</h1>
+          <p class="text-slate-600 mt-2 max-w-2xl text-base">
+            Track SpartanTech #31843 across our FIRST® Tech Challenge seasons, or view real-time match scores on FTCScout and FIRST Events.
+          </p>
+        </div>
+
+        <div class="mt-8 p-6 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Live Match Telemetry &amp; Official Event Standings</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Real-time OPR, qualification rankings, and match scores for FTC Team #31843.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://ftcscout.org/teams/31843" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#1653A1] hover:bg-[#114282] text-white text-sm font-bold inline-flex items-center gap-1.5">
+              <span>FTCScout (#31843) ↗</span>
+            </a>
+            <a href="https://ftc-events.firstinspires.org/team/31843" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 text-sm font-bold inline-flex items-center gap-1.5">
+              <span>FIRST FTC Events ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-10">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-blue-50 text-[#1653A1]">Current Active Season</span>
+              <span class="text-xs font-bold text-slate-500">2026–2027 Season</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-3">FIRST® Tech Challenge • BIOBUZZ™</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Competing in the Texas–Houston Mary Jackson League as FTC Team #31843 under Spartanics 501(c)(3).
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-blue-50 text-[#1653A1]">Rookie FTC Season</span>
+              <span class="text-xs font-bold text-slate-500">2025–2026 Season</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-3">FIRST® Tech Challenge • DECODE™</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Competed in the Houston Mary Jackson League as FTC Team #31843 and won the Innovate Award.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: OUR TEAM ==================== -->
+    <section id="page-team" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="pb-8 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1653A1] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+            Meet SpartanTech #31843
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold mt-3 text-slate-900">Our Team</h1>
+          <p class="text-slate-600 mt-3 max-w-3xl text-base leading-relaxed">
+            Our members attend Seven Lakes High School and Seven Lakes Junior High School in Katy, Texas. Click <strong>Read Bio</strong> on any team member card to read about their robotics experience and personal interests.
+          </p>
+        </div>
+
+        <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10 items-start"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: SPONSORS ==================== -->
+    <section id="page-sponsors" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1653A1] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+              Support Youth STEM in Katy, TX
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-bold mt-3 text-slate-900">Our Sponsors &amp; Partners</h1>
+            <p class="text-slate-600 mt-3 text-base leading-relaxed">
+              SpartanTech #31843 operates under the <strong>Spartanics 501(c)(3)</strong> nonprofit organization. We are grateful to our sponsors and community supporters who make our robotics season possible.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-lg bg-[#1653A1] hover:bg-[#114282] text-white font-bold text-sm inline-flex items-center gap-2 w-fit transition-colors cursor-pointer">
+            <span>Become a Sponsor →</span>
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-10">
+          <!-- Stewart -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="h-28 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 280 70" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Stewart Logo">
+                <polygon points="24,14 39,14 25,56 10,56" fill="#9E1B29" />
+                <polygon points="44,14 59,14 45,56 30,56" fill="#9E1B29" />
+                <polygon points="64,14 79,14 65,56 50,56" fill="#9E1B29" />
+                <polygon points="79,14 91,34 83,39 74,24" fill="#1D2024" />
+                <text x="96" y="53" fill="#1D2024" font-size="43" font-weight="bold" font-family="Arial, Helvetica, sans-serif" letter-spacing="-1.5">stewart</text>
+                <text x="244" y="25" fill="#1D2024" font-size="8" font-weight="bold" font-family="Arial, Helvetica, sans-serif">TM</text>
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Stewart</h2>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              A premier real estate services and title insurance company supporting local education, community initiatives, and youth STEM programs.
+            </p>
+          </div>
+
+          <!-- Gene Haas Foundation -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="h-28 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 220 205" class="h-20 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Gene Haas Foundation Official Shield Logo">
+                <path d="M 44,18 L 110,4 L 176,18 L 176,118 C 176,158 144,182 110,196 C 76,182 44,158 44,118 Z" fill="#C8102E" />
+                <path d="M 44,18 L 110,4 L 176,18 L 176,47 L 44,47 Z" fill="#111111" />
+                <text x="110" y="39" fill="#FFFFFF" font-size="19" font-weight="900" font-style="italic" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" letter-spacing="0.5">GENE HAAS</text>
+                <g stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M 52,62 L 62,62 L 67,56 L 83,56 L 87,53 L 94,53 L 94,57 L 106,59 L 113,62 L 113,65 L 54,65 Z" />
+                  <circle cx="61" cy="65" r="4.5" fill="#C8102E" stroke="#FFFFFF" stroke-width="2" />
+                  <circle cx="101" cy="65" r="4.5" fill="#C8102E" stroke="#FFFFFF" stroke-width="2" />
+                </g>
+                <g stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linejoin="round">
+                  <rect x="57" y="81" width="35" height="23" />
+                  <rect x="64" y="75" width="21" height="6" />
+                  <rect x="75" y="72" width="7" height="3" />
+                  <rect x="66" y="85" width="17" height="12" />
+                  <line x1="74.5" y1="85" x2="74.5" y2="94" />
+                  <line x1="60" y1="104" x2="60" y2="107" />
+                  <line x1="89" y1="104" x2="89" y2="107" />
+                </g>
+                <g fill="#FFFFFF">
+                  <polygon points="126,53 153,53 108,154 81,154" />
+                  <polygon points="175,53 202,53 157,154 130,154" />
+                  <polygon points="13,113 176,113 168,131 5,131" />
+                </g>
+                <path d="M 30,151 L 47,156 L 44,165 C 86,174 134,174 176,165 L 173,156 L 190,151 L 185,169 L 191,184 C 138,195 82,195 29,184 L 35,169 Z" fill="#111111" />
+                <text x="110" y="185" fill="#FFFFFF" font-size="16.5" font-weight="900" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" letter-spacing="1.2">FOUNDATION</text>
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Gene Haas Foundation</h2>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              The Gene Haas Foundation supports FIRST® robotics teams and CNC machining education, empowering the next generation of manufacturing professionals and STEM leaders.
+            </p>
+          </div>
+
+          <!-- Western Midstream -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="h-28 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 140 70" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Western Midstream Logo">
+                <circle cx="70" cy="35" r="26" fill="none" stroke="#1653A1" stroke-width="2.5" />
+                <circle cx="70" cy="35" r="22" fill="none" stroke="#64748B" stroke-width="1" />
+                <path d="M 52,24 L 61,48 L 70,31 L 79,48 L 88,24" fill="none" stroke="#1653A1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Western Midstream</h2>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              A corporate sponsor supporting STEM initiatives and youth robotics education in the Katy, TX area.
+            </p>
+          </div>
+
+          <!-- Spartanics Parent Booster -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="h-28 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 120 120" class="h-16 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="Spartanics Official Logo">
+                <path d="M 33,19 L 95,19 C 98,21 97,26 93,27 L 64,27 C 40,28 28,44 28,70 C 28,84 31,94 23,104 L 18,104 C 23,92 15,76 15,56 C 15,34 23,22 33,19 Z" fill="#3B0D95" />
+                <path d="M 41,29 L 82,29 C 78,36 72,38 62,38 C 46,39 39,49 38,66 L 31,66 C 31,45 35,33 41,29 Z" fill="#163E9C" />
+                <path d="M 42,58 C 42,42 58,39 74,43 C 89,47 97,61 98,81 L 105,86 L 97,89 L 95,112 L 77,102 L 77,85 L 67,84 L 62,96 L 44,99 C 43,84 42,70 42,58 Z" fill="#005792" />
+                <path d="M 79,68 L 95,72 L 94,77 L 78,74 Z" fill="#FFFFFF" />
+                <ellipse cx="63" cy="57" rx="14" ry="10" fill="#E2E8F0" />
+                <g stroke="#7C3AED" stroke-width="1.5" fill="none" stroke-linecap="round">
+                  <line x1="54" y1="56" x2="64" y2="56" />
+                  <line x1="60" y1="51" x2="60" y2="62" />
+                  <line x1="64" y1="53" x2="71" y2="59" />
+                  <circle cx="54" cy="56" r="1.5" fill="#7C3AED" />
+                  <circle cx="60" cy="51" r="1.5" fill="#7C3AED" />
+                  <circle cx="71" cy="59" r="1.5" fill="#0284C7" />
+                </g>
+                <path d="M 44,106 C 56,104 68,107 78,112 L 44,112 Z" fill="#93C5FD" />
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Spartanics Parent Booster</h2>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              A parent-led group providing foundational support, fundraising, and volunteer coordination for all Spartanics teams.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 p-8 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl font-bold text-slate-900">Interested in Sponsoring SpartanTech #31843?</h2>
+            <p class="text-slate-700 mt-2 text-sm sm:text-base leading-relaxed">
+              Because SpartanTech is part of Spartanics, a registered 501(c)(3) educational nonprofit, contributions directly support student engineering, tournament registration, and STEM education.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-lg bg-[#1653A1] hover:bg-[#114282] text-white font-bold text-sm shrink-0 transition-colors cursor-pointer">
+            Contact Us About Sponsorship
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: CONTACT ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="max-w-2xl pb-8 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1653A1] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+            Connect With Us
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold mt-3 text-slate-900">Contact SpartanTech #31843</h1>
+          <p class="text-slate-600 mt-3 text-base">
+            Have questions about sponsoring our team, hosting a STEM outreach demo, or scouting for an upcoming competition? Reach out to us directly via email or Instagram.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mt-10">
+          <div class="space-y-6">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <h2 class="text-lg font-bold text-slate-900">Direct Contact</h2>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#1653A1] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Email</p>
+                  <a href="mailto:info@spartanics.org" class="text-sm font-bold text-[#1653A1] hover:underline">
+                    info@spartanics.org
+                  </a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#1653A1] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Instagram</p>
+                  <a href="https://www.instagram.com/spartanics_robotics/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#1653A1] hover:underline inline-flex items-center gap-1">
+                    <span>@spartanics_robotics ↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-100 text-[#1653A1] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">LinkedIn</p>
+                  <a href="https://www.linkedin.com/company/spartanics-robotics/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#1653A1] hover:underline inline-flex items-center gap-1">
+                    <span>Spartanics Robotics ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <h2 class="text-lg font-bold text-slate-900">Team Information</h2>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Location &amp; League</p>
+                <p class="text-sm text-slate-600">Katy, Texas • Texas–Houston Mary Jackson League</p>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Parent Organization</p>
+                <p class="text-sm text-slate-600">Spartanics 501(c)(3) Nonprofit Organization</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-slate-900">Official Team &amp; Social Links</h3>
+              <a href="mailto:info@spartanics.org" class="flex items-center justify-between p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-sm font-bold text-[#1653A1]">
+                <span class="inline-flex items-center gap-2.5">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>Email: info@spartanics.org</span>
+                </span>
+                <span>↗</span>
+              </a>
+              <a href="https://www.instagram.com/spartanics_robotics/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-sm font-bold text-slate-800 hover:text-[#1653A1]">
+                <span class="inline-flex items-center gap-2.5">
+                  <svg class="w-4 h-4 shrink-0 text-[#1653A1]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span>Instagram: @spartanics_robotics</span>
+                </span>
+                <span>↗</span>
+              </a>
+              <a href="https://www.linkedin.com/company/spartanics-robotics/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-sm font-bold text-slate-800 hover:text-[#1653A1]">
+                <span class="inline-flex items-center gap-2.5">
+                  <svg class="w-4 h-4 shrink-0 text-[#1653A1]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  <span>LinkedIn: Spartanics Robotics</span>
+                </span>
+                <span>↗</span>
+              </a>
+              <a href="https://www.spartanics.org/teams/31843" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-sm font-bold text-slate-800 hover:text-[#1653A1]">
+                <span>Spartanics Team #31843</span>
+                <span>↗</span>
+              </a>
+              <a href="https://ftcscout.org/teams/31843" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-sm font-bold text-slate-800 hover:text-[#1653A1]">
+                <span>FTCScout Team #31843</span>
+                <span>↗</span>
+              </a>
+              <a href="https://ftc-events.firstinspires.org/team/31843" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-sm font-bold text-slate-800 hover:text-[#1653A1]">
+                <span>FIRST Inspires FTC Events #31843</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-50 border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200">
+        <div>
+          <p class="font-bold text-base text-slate-900">SpartanTech • FTC Team #31843</p>
+          <p class="text-xs text-slate-500">Katy, Texas • Spartanics 501(c)(3) Nonprofit</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="navigateTo('home')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Home</button>
+          <button type="button" onclick="navigateTo('robot')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Meet Our Robot</button>
+          <button type="button" onclick="navigateTo('seasons')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Seasons &amp; Stats</button>
+          <button type="button" onclick="navigateTo('team')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Our Team</button>
+          <button type="button" onclick="navigateTo('sponsors')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Sponsors</button>
+          <button type="button" onclick="navigateTo('contact')" class="text-xs font-bold text-slate-600 hover:text-[#1653A1] px-2.5 py-1.5 rounded hover:bg-slate-100 cursor-pointer">Contact</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 SpartanTech FTC Team #31843 • Spartanics 501(c)(3).</p>
+        <p>Katy, TX • Mary Jackson League</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    const TEAM_MEMBERS = [
+      {
+        name: 'Keerti Parimi',
+        experience: '5th Year • 2 FLL, 3 FTC',
+        gradeSchool: '8th Grade • Seven Lakes Junior High',
+        bio: "5th Year (2 FLL, 3 FTC). 8th Grade at Seven Lakes Junior High. I like robotics because it helps me learn about leadership, teamwork, gracious professionalism, and technical skills to drive innovation. I'm also involved in STEM and scouts."
+      },
+      {
+        name: 'Wyatt Heiman',
+        experience: '5th Year • 3 FLL, 2 FTC',
+        gradeSchool: '8th Grade • Seven Lakes Junior High School',
+        bio: "I have been in robotics for five years (3 FLL, 2 FTC). I’m an 8th grader at Seven Lakes Junior High School. My favorite parts of the robotics program are the design aspect and digital modeling as well as 3D printing. In my free time, I like to play Magic: The Gathering."
+      },
+      {
+        name: 'Saatvik Reddy',
+        experience: '3rd Year in Robotics • 1 FLL, 2nd Year FTC',
+        gradeSchool: '8th Grade • Seven Lakes Junior High',
+        bio: "3rd year in robotics (1 FLL, 2nd year in FTC). 8th grade at Seven Lakes Junior High. I like robotics because it helps you learn various abilities like building, programming, CAD, etc. What I mostly enjoy is building and CAD. My hobby is playing pickleball."
+      },
+      {
+        name: 'Akarsh Upadhyay',
+        experience: '3rd Year in Robotics • 1 FLL, 2nd FTC',
+        gradeSchool: '9th Grade • Seven Lakes High School (SLHS)',
+        bio: "3rd year in robotics (1 FLL, 2nd FTC). 9th grader at Seven Lakes High School (SLHS). I like robotics because of exposure to different fields such as Building, Programming, Leadership, Marketing, etc. I am in STEM clubs at my school as well as orchestra, and I enjoy space and engineering. In robotics I like building and understanding programming, and as a hobby I like meteorology."
+      },
+      {
+        name: 'Lucas Sutjandra',
+        experience: '4th Year in Robotics • 2 FLL, 2 FTC',
+        gradeSchool: '9th Grade • Seven Lakes High School',
+        bio: "4th year in robotics (2 FLL, 2 FTC). 9th grade at Seven Lakes High School. I enjoy robotics because it provides a challenge of logical creativity. It is a path that introduces coding, building, and presentations, all igniting creativity in the mind. Outside of robotics, I'm in my school's Computer Science Club and Orchestra."
+      },
+      {
+        name: 'Sathvik Garlapati',
+        experience: '4th Year in Robotics • 2 FLL, 2 FTC',
+        gradeSchool: '9th Grade • Seven Lakes High School',
+        bio: "4th year in robotics (2 FLL, 2 FTC). 9th grade at Seven Lakes High School. I like robotics because it is a place where you learn and display concepts such as building, engineering, designing, presenting, and competing. I am also involved in TSA and Orchestra."
+      },
+      {
+        name: 'Zechariah Sutjandra',
+        experience: '5 Years of Robotics • 1 FLL, 4 FTC',
+        gradeSchool: '11th Grade • Seven Lakes High School',
+        bio: "5 years of robotics (1 FLL, 4 FTC). 11th grade at Seven Lakes High School. I enjoy robotics for its ability to let me make and repair a machine on the fly, which helps me with fast thinking and good decision-making. One thing I enjoy is orchestra."
+      }
+    ];
+
+    function renderTeam() {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = TEAM_MEMBERS.map((member, idx) => {
+        const initials = member.name.split(' ').map(n => n[0]).join('');
+        return `
+          <div id="member-card-${idx}" class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm transition-all">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[#1653A1] text-white font-bold text-base flex items-center justify-center shrink-0">
+                ${initials}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-lg font-bold text-slate-900">${member.name}</h2>
+                <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-1 rounded bg-blue-50 text-[#1653A1] border border-blue-200 text-xs font-bold">
+                  <span>${member.experience}</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 font-medium">
+              ${member.gradeSchool}
+            </div>
+            <button type="button" id="bio-btn-${idx}" onclick="toggleBio(${idx})" class="mt-4 w-full py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-between transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-[#1653A1] border border-slate-200">
+              <span>Read Bio</span>
+              <span>▼</span>
+            </button>
+            <div id="bio-box-${idx}" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              ${member.bio}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleBio(idx) {
+      const box = document.getElementById('bio-box-' + idx);
+      const btn = document.getElementById('bio-btn-' + idx);
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btn.className = 'mt-4 w-full py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-between transition-colors cursor-pointer bg-[#1653A1] text-white';
+        btn.innerHTML = '<span>Hide Bio</span><span>▲</span>';
+      } else {
+        box.classList.add('hidden');
+        btn.className = 'mt-4 w-full py-2.5 px-4 rounded-lg text-sm font-bold flex items-center justify-between transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-[#1653A1] border border-slate-200';
+        btn.innerHTML = '<span>Read Bio</span><span>▼</span>';
+      }
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-[#1653A1] text-white shadow-sm';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1653A1] border border-slate-200';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderTeam();
+  </script>
+</body>
+</html>
